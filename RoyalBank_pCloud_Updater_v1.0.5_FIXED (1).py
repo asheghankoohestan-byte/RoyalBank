@@ -6479,7 +6479,7 @@ LOGIN_ART_BASE64 = (
     "zKo0cz0AkDyXJq2sS0Gj082suZs/wS//H83S0sQvajcXAAAAAElFTkSuQmCC"
 )
 
-APP_VERSION = "1.0.6"
+APP_VERSION = "1.0.7"
 PCLOUD_FOLDER_CODE = "XZo6h07Z3sjR8g7jXlbcatrNANlHIbIgjowk"
 PCLOUD_API_HOSTS = ("https://eapi.pcloud.com", "https://api.pcloud.com")
 
@@ -10161,7 +10161,7 @@ border:0.3mm solid #7cb8b0; position:relative; box-shadow:0 2mm 5mm #17324f33; }
             for host in PCLOUD_API_HOSTS:
                 url = f"{host}/{method}?{query}"
                 try:
-                    request = urllib.request.Request(url, headers={"User-Agent": "RoyalBank-Updater/1.0"})
+                    request = urllib.request.Request(url, headers={"User-Agent": "RoyalBank-Updater/1.0", "Referer": "https://my.pcloud.com/"})
                     with urllib.request.urlopen(request, timeout=30, context=ssl.create_default_context()) as response:
                         payload = json.loads(response.read().decode("utf-8-sig"))
                     if int(payload.get("result", -1)) != 0:
@@ -10186,7 +10186,7 @@ border:0.3mm solid #7cb8b0; position:relative; box-shadow:0 2mm 5mm #17324f33; }
             for host in hosts:
                 try:
                     download_url = "https://" + str(host).strip("/") + str(remote_path)
-                    request = urllib.request.Request(download_url, headers={"User-Agent": "RoyalBank-Updater/1.0"})
+                    request = urllib.request.Request(download_url, headers={"User-Agent": "RoyalBank-Updater/1.0", "Referer": "https://my.pcloud.com/"})
                     total = 0
                     with urllib.request.urlopen(request, timeout=90, context=ssl.create_default_context()) as response, destination.open("wb") as out:
                         while True:
