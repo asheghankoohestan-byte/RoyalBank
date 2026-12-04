@@ -27,13 +27,13 @@ jobs:
       - name: Build RoyalBank EXE
         run: >
           pyinstaller --noconfirm --clean --onefile --windowed
-          --name RoyalBank-1.0.6
+          --name RoyalBank-1.0.7
           --collect-all PIL
           "RoyalBank_pCloud_Updater_v1.0.5_FIXED (1).py"
 
       - name: Upload Windows EXE
         uses: actions/upload-artifact@v4
         with:
-          name: RoyalBank-1.0.6-Windows
-          path: dist/RoyalBank-1.0.6.exe
+          name: RoyalBank-1.0.7-Windows
+          path: dist/RoyalBank-1.0.7.exe
           if-no-files-found: error
