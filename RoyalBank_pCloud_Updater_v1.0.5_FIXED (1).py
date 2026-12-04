@@ -6479,7 +6479,7 @@ LOGIN_ART_BASE64 = (
     "zKo0cz0AkDyXJq2sS0Gj082suZs/wS//H83S0sQvajcXAAAAAElFTkSuQmCC"
 )
 
-APP_VERSION = "1.0.5"
+APP_VERSION = "1.0.6"
 PCLOUD_FOLDER_CODE = "XZo6h07Z3sjR8g7jXlbcatrNANlHIbIgjowk"
 PCLOUD_API_HOSTS = ("https://eapi.pcloud.com", "https://api.pcloud.com")
 
@@ -10224,9 +10224,18 @@ border:0.3mm solid #7cb8b0; position:relative; box-shadow:0 2mm 5mm #17324f33; }
                     or str(metadata.get("icon", "")).casefold() == "folder"
                 )
                 if not is_folder:
+                    # Include safe API response diagnostics so a malformed/changed
+                    # pCloud response can be identified instead of guessing.
+                    details = (
+                        f"کلیدهای پاسخ: {list(folder.keys())}؛ "
+                        f"کلیدهای metadata: {list(metadata.keys())}؛ "
+                        f"isfolder={metadata.get('isfolder')!r}؛ "
+                        f"icon={metadata.get('icon')!r}؛ "
+                        f"folderid={metadata.get('folderid')!r}"
+                    )
                     raise ValueError(
-                        "لینک عمومی pCloud به پوشه به‌روزرسانی اشاره نمی‌کند. "
-                        "لینک اشتراک‌گذاری خود پوشه RoyalBank_Update را وارد کنید، نه لینک فایل EXE یا latest.json."
+                        "pCloud لینک را به‌عنوان پوشه تشخیص نداد. "
+                        "جزئیات پاسخ برای عیب‌یابی: " + details
                     )
                 contents = contents_value or []
                 manifest_meta = next((item for item in contents if str(item.get("name", "")).casefold() == "latest.json"), None)
