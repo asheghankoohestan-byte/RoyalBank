@@ -6480,7 +6480,7 @@ LOGIN_ART_BASE64 = (
 )
 
 APP_VERSION = "1.0.7"
-PCLOUD_FOLDER_CODE = "XZo6h07Z3sjR8g7jXlbcatrNANlHIbIgjowk"
+PCLOUD_FOLDER_CODE = "XZuOh07ZlTC24caMXb8Mm3a563ppHXoKJpNV"
 PCLOUD_API_HOSTS = ("https://eapi.pcloud.com", "https://api.pcloud.com")
 
 def hash_password(password, salt=None):
